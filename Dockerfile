@@ -4,7 +4,8 @@ FROM php:8.3-cli-alpine
 RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev sqlite-dev \
     && docker-php-ext-configure gd --with-jpeg --with-freetype \
     && docker-php-ext-install -j$(nproc) gd zip bcmath mbstring pdo_sqlite intl \
-    && apk del libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev
+    && apk del libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev \
+    && apk add --no-cache libpng libjpeg-turbo freetype libzip icu-libs oniguruma sqlite-libs
 
 # Composer dari image resmi
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -13,7 +14,7 @@ WORKDIR /var/www/html
 
 # Install dependency PHP terlebih dahulu (layer ter-cache)
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoload --prefer-dist --no-interaction --no-progress
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
 
 # Salin source code
 COPY . .
