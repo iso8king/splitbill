@@ -1,7 +1,7 @@
 FROM php:8.3-cli-alpine
 
-# Ekstensi PHP yang dibutuhkan Laravel (sqlite sudah built-in via pdo_sqlite)
-RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev \
+# Ekstensi PHP yang dibutuhkan Laravel
+RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev sqlite-dev \
     && docker-php-ext-configure gd --with-jpeg --with-freetype \
     && docker-php-ext-install -j$(nproc) gd zip bcmath mbstring pdo_sqlite intl \
     && apk del libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev
@@ -27,5 +27,5 @@ COPY docker/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 
-EXPOSE 7789
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=7789"]
+EXPOSE 7790
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=7790"]
