@@ -1,0 +1,24 @@
+services:
+  laravel:
+    build: .
+    container_name: split-bill-app
+    restart: unless-stopped
+    ports:
+      - "7789:7789"
+    env_file:
+      - .env
+    volumes:
+      - db-data:/var/www/html/database
+      - storage-data:/var/www/html/storage
+    environment:
+      - APP_URL=http://localhost:7789
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@file_get_contents(\"http://127.0.0.1:7789\") === false ? 1 : 0);'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  db-data:
+  storage-data:
